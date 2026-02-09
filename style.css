@@ -1,0 +1,185 @@
+/*
+  style.css
+  - 背景を夜空をイメージした濃い紺にし、星のような点を表現
+  - 文字は白系で、スマホでも見やすいデザイン
+*/
+
+:root{
+  --bg: #001f3f; /* 夜空系の紺色 */
+  --card: rgba(255,255,255,0.06);
+  --accent: #ffd166;
+  --text: #ffffff;
+}
+
+/* 背景 */
+html,body{
+  height:100%;
+  margin:0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
+  background: radial-gradient(ellipse at bottom, rgba(0,0,0,0.25) 0%, transparent 40%), var(--bg);
+  color:var(--text);
+}
+
+/* 星のパターン */
+body::before{
+  content:"";
+  position:fixed;
+  left:0;right:0;top:0;bottom:0;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,0.85) 50%, rgba(255,255,255,0) 51%),
+    radial-gradient(1px 1px at 40% 60%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 51%),
+    radial-gradient(1.5px 1.5px at 70% 30%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 51%);
+  background-repeat:repeat;
+  background-size: 600px 400px;
+  opacity:0.6;
+  pointer-events:none;
+}
+
+/* 星のアニメーション */
+body::after{
+  content:"";
+  position:fixed;left:0;right:0;top:0;bottom:0;
+  pointer-events:none;
+  background-image:
+    radial-gradient(2.5px 2.5px at 20% 10%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0) 51%),
+    radial-gradient(2px 2px at 80% 30%, rgba(255,255,255,0.85) 50%, rgba(255,255,255,0) 51%),
+    radial-gradient(1.8px 1.8px at 50% 80%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 51%);
+  background-repeat:repeat;
+  background-size: 900px 600px;
+  opacity:0.0;
+  animation: twinkle 4s linear infinite;
+}
+
+@keyframes twinkle{
+  0%{ opacity:0.05; transform: scale(1); }
+  25%{ opacity:0.5; transform: scale(1.02); }
+  50%{ opacity:0.12; transform: scale(0.98); }
+  75%{ opacity:0.6; transform: scale(1.01); }
+  100%{ opacity:0.05; transform: scale(1); }
+}
+
+.container{
+  max-width:720px;
+  margin:48px auto;
+  padding:24px;
+  box-sizing:border-box;
+  /* 星より前面に出す */
+  position:relative;
+  z-index:1;
+}
+
+.title{
+  font-size:clamp(1.5rem, 3.5vw, 2.4rem);
+  margin:0 0 18px 0;
+  text-align:center;
+}
+
+.label{display:block;margin-bottom:8px;font-weight:600}
+.select{
+  width:100%;
+  padding:12px 14px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.12);
+  /* 選択肢が見やすいように白背景+黒文字 */
+  background: #ffffff;
+  color: #000000; /* 選択時に見やすくする */
+  font-size:1rem;
+  margin-bottom:12px;
+  -webkit-appearance: none; /* スマホ/Chromeのデフォルト矢印を抑える */
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #333 50%), linear-gradient(135deg, #333 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* option のスタイル指定 */
+option{
+  color:#000000;
+  background:#ffffff;
+}
+
+.btn{
+  display:inline-block;
+  width:100%;
+  padding:12px 16px;
+  background: linear-gradient(90deg, #2a9d8f, #264653);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-size:1.05rem;
+  cursor:pointer;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+.btn:hover{
+  transform:translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(42,157,143,0.28);
+  filter:brightness(1.05);
+}
+.btn:active{transform:translateY(0) scale(0.995)}
+
+.result{
+  margin-top:20px;
+  padding:18px;
+  border-radius:12px;
+  background: var(--card);
+  min-height:72px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:8px;
+  /* 初期は見える状態 */
+  opacity:1;
+}
+
+/* 表示時の「ふわっと浮き上がる」アニメーション用クラス */
+.result.animate-pop{
+  animation: popIn 420ms cubic-bezier(.22,1,.36,1);
+}
+
+@keyframes popIn{
+  0%{ opacity:0; transform: translateY(12px) scale(0.98); }
+  60%{ opacity:1; transform: translateY(-6px) scale(1.02); }
+  100%{ opacity:1; transform: translateY(0) scale(1); }
+}
+
+.sign-name{font-weight:700;font-size:1.1rem}
+.message{font-size:1rem}
+.lucky{color:var(--accent);font-weight:700}
+
+.footer{margin-top:20px;text-align:center;opacity:0.8;font-size:0.9rem}
+
+/* ------------------ JavaScriptで生成される個別の星用スタイル ------------------ */
+.star-field{
+  position:fixed;
+  left:0;top:0;right:0;bottom:0;
+  pointer-events:none; /* 星がクリックを妨げないように */
+  z-index:-1; /* 背景として表示 */
+  overflow:hidden;
+}
+
+.star{
+  position:absolute;
+  background: #ffffff;
+  border-radius:50%;
+  opacity:0.8;
+  will-change: opacity, transform;
+  /* アニメーションは javascriptで調整 */
+  animation-name: starTwinkle;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes starTwinkle{
+  0%{ opacity:0.3; transform: scale(1); }
+  50%{ opacity:1.0; transform: scale(1.15); }
+  100%{ opacity:0.3; transform: scale(1); }
+}
+
+/* 狭い画面で余白を減らす */
+@media (max-width:480px){
+  .container{margin:20px;padding:16px}
+  .title{font-size:1.4rem}
+  .btn{font-size:1rem;padding:12px}
+}
